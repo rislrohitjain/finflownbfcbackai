@@ -109,4 +109,47 @@ describe('App', () => {
     service.recordVisit(true);
     expect(service.totalVisits()).toBe(initial + 1);
   });
+
+  it('should animate task cards on Play Daily Flow and compute 10-person 1-month productivity', async () => {
+    const fixture = TestBed.createComponent(App);
+    const httpTesting = TestBed.inject(HttpTestingController);
+
+    fixture.detectChanges();
+    httpTesting.expectOne('/data/nbfc-workflow.json').flush(mockData);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    // 10-person 1-month default checks
+    expect(compiled.querySelector('[data-testid="team-productivity-section"]')).toBeTruthy();
+    expect(compiled.querySelector('[data-testid="team-manual-hours"]')?.textContent?.trim()).toBe(
+      '1,690 hrs',
+    );
+    expect(compiled.querySelector('[data-testid="team-ai-hours"]')?.textContent?.trim()).toBe(
+      '312 hrs',
+    );
+    expect(compiled.querySelector('[data-testid="team-saved-hours"]')?.textContent?.trim()).toBe(
+      '1,378 hrs',
+    );
+    expect(
+      compiled.querySelector('[data-testid="team-workdays-unlocked"]')?.textContent?.trim(),
+    ).toBe('172 days');
+
+    // Play Daily Flow activates live task animation
+    const playBtn = compiled.querySelector('#play-pause-btn') as HTMLButtonElement;
+    playBtn.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(compiled.querySelector('[data-testid="flow-live-badge"]')).toBeTruthy();
+    expect(compiled.querySelector('#tasks-grid article.task-card-playing')).toBeTruthy();
+
+    // Pause cleanly
+    playBtn.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    httpTesting.verify();
+  });
 });

@@ -2,13 +2,16 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
   computed,
   effect,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 import { ClientWorkbenchComponent } from './components/client-workbench/client-workbench.component';
 import { TaskDetailModalComponent } from './components/task-detail-modal/task-detail-modal.component';
+import { TeamProductivityComponent } from './components/team-productivity/team-productivity.component';
 import { TechWorkbenchComponent } from './components/tech-workbench/tech-workbench.component';
 import { VisitorCounterComponent } from './components/visitor-counter/visitor-counter.component';
 import { I18nDictionary, LanguageCode, ModalTab, ViewMode } from './models/nbfc-workflow.model';
@@ -21,6 +24,7 @@ import { WorkflowDataService } from './services/workflow-data.service';
     TaskDetailModalComponent,
     ClientWorkbenchComponent,
     TechWorkbenchComponent,
+    TeamProductivityComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
@@ -29,6 +33,7 @@ import { WorkflowDataService } from './services/workflow-data.service';
 export class App {
   private readonly workflowService = inject(WorkflowDataService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly flowSectionRef = viewChild<ElementRef<HTMLElement>>('flowSection');
 
   protected readonly workflowResource = this.workflowService.workflowResource;
   protected readonly workflow = computed(() => this.workflowResource.value() ?? null);
@@ -81,12 +86,14 @@ export class App {
     return (this.activeIndex() / (tasks.length - 1)) * 100;
   });
 
-  protected readonly intervalSecondsLabel = computed(() => {
+  protected readonly intervalMs = computed(() => {
     const data = this.workflow();
-    const ms =
-      data?.flowConfig.intervalsMs[String(this.speed())] ?? (this.speed() === 1 ? 2600 : 1300);
-    return `${(ms / 1000).toFixed(1)}s`;
+    return data?.flowConfig.intervalsMs[String(this.speed())] ?? (this.speed() === 1 ? 2600 : 1300);
   });
+
+  protected readonly intervalSecondsLabel = computed(
+    () => `${(this.intervalMs() / 1000).toFixed(1)}s`,
+  );
 
   protected readonly tickerText = computed(() => {
     const task = this.activeTask();
@@ -152,6 +159,10 @@ export class App {
     this.isPlaying.set(next);
     if (next) {
       this.startPlaybackTimer();
+      const el = this.flowSectionRef()?.nativeElement;
+      if (el && typeof el.scrollIntoView === 'function') {
+        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     } else {
       this.clearPlaybackTimer();
     }
@@ -220,12 +231,9 @@ export class App {
 
   private startPlaybackTimer(): void {
     this.clearPlaybackTimer();
-    const data = this.workflow();
-    const intervalMs =
-      data?.flowConfig.intervalsMs[String(this.speed())] ?? (this.speed() === 1 ? 2600 : 1300);
     this.playbackTimer = setInterval(() => {
       this.nextStep();
-    }, intervalMs);
+    }, this.intervalMs());
   }
 
   private clearPlaybackTimer(): void {

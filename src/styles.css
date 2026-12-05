@@ -162,8 +162,38 @@ body {
   }
 }
 
+@keyframes cardProgressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes cardSpotPop {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-4px) scale(1.015);
+  }
+  100% {
+    transform: translateY(-2px) scale(1.01);
+  }
+}
+
 .step-active-pulse {
   animation: flowPulse 1.6s ease-in-out infinite;
+}
+
+.task-card-playing {
+  animation: cardSpotPop 420ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.task-card-progress {
+  transform-origin: left;
+  animation: cardProgressFill var(--step-duration, 2600ms) linear forwards;
 }
 
 .eq-bar-1 {
@@ -183,6 +213,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .step-active-pulse,
+  .task-card-playing,
+  .task-card-progress,
   .eq-bar-1,
   .eq-bar-2,
   .eq-bar-3 {

@@ -118,6 +118,28 @@ export interface I18nDictionary {
   techWorkbenchTitle: string;
   copySnippet: string;
   copiedSnippet: string;
+  livePlayingTask: string;
+  teamSectionBadge: string;
+  teamSectionHeading: string;
+  teamSectionSubheading: string;
+  teamSizeLabel: string;
+  teamDaysLabel: string;
+  teamManualMonthLabel: string;
+  teamAiMonthLabel: string;
+  teamSavedMonthLabel: string;
+  teamDaysUnlockedLabel: string;
+  teamBreakdownTitle: string;
+  teamThroughputSuffix: string;
+}
+
+export interface TeamProductivityConfig {
+  defaultTeamSize: number;
+  defaultWorkingDays: number;
+  manualHoursPerPersonPerDay: number;
+  aiHoursPerPersonPerDay: number;
+  hoursPerWorkday: number;
+  teamPresets: number[];
+  workingDayPresets: number[];
 }
 
 export interface NbfcWorkflowData {
@@ -132,6 +154,7 @@ export interface NbfcWorkflowData {
     defaultLang: LanguageCode;
     defaultViewMode?: ViewMode;
   };
+  teamProductivity: TeamProductivityConfig;
   architecture: {
     badge: string;
     badgeIcon: string;

@@ -29,6 +29,15 @@
     "defaultLang": "both",
     "defaultViewMode": "client"
   },
+  "teamProductivity": {
+    "defaultTeamSize": 10,
+    "defaultWorkingDays": 26,
+    "manualHoursPerPersonPerDay": 6.5,
+    "aiHoursPerPersonPerDay": 1.2,
+    "hoursPerWorkday": 8,
+    "teamPresets": [5, 10, 25, 50],
+    "workingDayPresets": [22, 26, 30]
+  },
   "architecture": {
     "badge": "Angular 21 + AI Fullstack Architecture",
     "badgeIcon": "memory",
@@ -413,7 +422,19 @@
       "roiSavedLabel": "Time Saved Daily",
       "techWorkbenchTitle": "Live API / SQL & AI Pipeline Workbench",
       "copySnippet": "Copy Payload",
-      "copiedSnippet": "Copied!"
+      "copiedSnippet": "Copied!",
+      "livePlayingTask": "Live Flow Active",
+      "teamSectionBadge": "10-Person Team · 1-Month Productivity Impact",
+      "teamSectionHeading": "Monthly Team Productivity (10-Person Back-Office Team · 1 Month)",
+      "teamSectionSubheading": "See how much time and operational capacity a 10-person NBFC back-office team unlocks across 1 month (26 working days) with the AI Fullstack System.",
+      "teamSizeLabel": "Team Members",
+      "teamDaysLabel": "Working Days / Month",
+      "teamManualMonthLabel": "Manual Effort / Month",
+      "teamAiMonthLabel": "With AI System / Month",
+      "teamSavedMonthLabel": "Monthly Hours Saved",
+      "teamDaysUnlockedLabel": "Extra Workdays Unlocked",
+      "teamBreakdownTitle": "Monthly Hours Saved by Task (10-Person Benchmark)",
+      "teamThroughputSuffix": "faster execution across all 5 NBFC workflows"
     },
     "en": {
       "heroBadge": "Daily Operations + AI-Enabled Fullstack System",
@@ -468,7 +489,19 @@
       "roiSavedLabel": "Time Saved Daily",
       "techWorkbenchTitle": "Live API / SQL & AI Pipeline Workbench",
       "copySnippet": "Copy Payload",
-      "copiedSnippet": "Copied!"
+      "copiedSnippet": "Copied!",
+      "livePlayingTask": "Live Flow Active",
+      "teamSectionBadge": "10-Person Team · 1-Month Productivity Impact",
+      "teamSectionHeading": "Monthly Team Productivity (10-Person Back-Office Team · 1 Month)",
+      "teamSectionSubheading": "See how much time and operational capacity a 10-person NBFC back-office team unlocks across 1 month (26 working days) with the AI Fullstack System.",
+      "teamSizeLabel": "Team Members",
+      "teamDaysLabel": "Working Days / Month",
+      "teamManualMonthLabel": "Manual Effort / Month",
+      "teamAiMonthLabel": "With AI System / Month",
+      "teamSavedMonthLabel": "Monthly Hours Saved",
+      "teamDaysUnlockedLabel": "Extra Workdays Unlocked",
+      "teamBreakdownTitle": "Monthly Hours Saved by Task (10-Person Benchmark)",
+      "teamThroughputSuffix": "faster execution across all 5 NBFC workflows"
     },
     "hi": {
       "heroBadge": "दैनिक कार्य प्रवाह + AI-सक्षम फुलस्टैक सिस्टम",
@@ -523,7 +556,19 @@
       "roiSavedLabel": "प्रतिदिन बचा समय",
       "techWorkbenchTitle": "लाइव API / SQL और AI पाइपलाइन वर्कबेंच",
       "copySnippet": "कोड कॉपी करें",
-      "copiedSnippet": "कॉपी हो गया!"
+      "copiedSnippet": "कॉपी हो गया!",
+      "livePlayingTask": "लाइव फ्लो सक्रिय",
+      "teamSectionBadge": "10 लोगों की टीम · 1 महीने की उत्पादकता",
+      "teamSectionHeading": "मासिक टीम उत्पादकता (10 लोगों की बैक-ऑफिस टीम · 1 महीना)",
+      "teamSectionSubheading": "देखें कि 10 लोगों की NBFC बैक-ऑफिस टीम 1 महीने (26 कार्य दिवस) में AI सिस्टम के साथ कितने घंटे और अतिरिक्त कार्य क्षमता बचाती है।",
+      "teamSizeLabel": "टीम सदस्य",
+      "teamDaysLabel": "कार्य दिवस / महीना",
+      "teamManualMonthLabel": "मैनुअल समय / महीना",
+      "teamAiMonthLabel": "AI सिस्टम से / महीना",
+      "teamSavedMonthLabel": "महीने में बचे घंटे",
+      "teamDaysUnlockedLabel": "अतिरिक्त कार्य दिवस प्राप्त",
+      "teamBreakdownTitle": "प्रत्येक कार्य में मासिक समय बचत",
+      "teamThroughputSuffix": "सभी 5 NBFC कार्यों में तेज़ प्रोसेसिंग"
     }
   }
 }

@@ -312,7 +312,11 @@
           @if (activeTask(); as current) {
             <div class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-2.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" id="ticker-dot"></span>
+                <span
+                  class="w-2.5 h-2.5 rounded-full bg-success shrink-0"
+                  [class.animate-ping]="isPlaying()"
+                  id="ticker-dot"
+                ></span>
                 <p class="font-body text-body-md text-light-on-surface">
                   <span class="font-label text-label-md text-light-primary mr-1" id="ticker-action-label">
                     {{ i18n.activeLabel }}
@@ -331,54 +335,111 @@
         </div>
       </section>
 
-      <!-- 5-Step Daily Flow Cards -->
-      <section aria-labelledby="flow-section-heading" class="flex flex-col gap-4">
-        <div class="flex flex-wrap items-end justify-between gap-2">
+      <!-- 5-Step Daily Flow Cards (Enhanced Live Playback Animation) -->
+      <section
+        #flowSection
+        aria-labelledby="flow-section-heading"
+        class="flex flex-col gap-4 rounded-lg transition-all duration-flow-pulse"
+        [class]="isPlaying() ? 'p-4 sm:p-5 bg-light-surface-container-low/70 border border-light-secondary/40 shadow-sm' : ''"
+      >
+        <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 id="flow-section-heading" class="font-headline text-headline-md text-light-on-surface">
-              {{ i18n.flowHeading }}
-            </h2>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h2 id="flow-section-heading" class="font-headline text-headline-md text-light-on-surface">
+                {{ i18n.flowHeading }}
+              </h2>
+              @if (isPlaying()) {
+                <span
+                  data-testid="flow-live-badge"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-label-sm"
+                >
+                  <span class="w-2 h-2 rounded-full bg-light-on-secondary-container animate-ping"></span>
+                  <span>{{ i18n.livePlayingTask }} · {{ activeIndex() + 1 }}/{{ data.tasks.length }}</span>
+                </span>
+              }
+            </div>
             <p class="font-body text-body-md text-light-on-surface-variant">
               {{ i18n.flowSubheading }}
             </p>
           </div>
-          <button
-            id="inspect-active-btn"
-            type="button"
-            (click)="openTaskModal(activeIndex())"
-            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change"
-          >
-            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">open_in_new</span>
-            <span>{{ i18n.inspectActive }}</span>
-          </button>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              (click)="togglePlay()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:border-light-primary transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">
+                {{ isPlaying() ? 'pause' : 'play_arrow' }}
+              </span>
+              <span>{{ isPlaying() ? i18n.pauseLabel : i18n.playLabel }}</span>
+            </button>
+            <button
+              id="inspect-active-btn"
+              type="button"
+              (click)="openTaskModal(activeIndex())"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">open_in_new</span>
+              <span>{{ i18n.inspectActive }}</span>
+            </button>
+          </div>
         </div>
 
         <div id="tasks-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4 items-stretch">
           @for (t of data.tasks; track t.id; let idx = $index) {
             <article
               (click)="selectStep(idx)"
-              class="bg-light-surface-container-lowest border rounded-lg p-5 flex flex-col justify-between gap-4 cursor-pointer transition-colors duration-flow-pulse"
+              [attr.data-active]="idx === activeIndex()"
+              class="relative overflow-hidden bg-light-surface-container-lowest border rounded-lg p-5 flex flex-col justify-between gap-4 cursor-pointer transition-all duration-flow-pulse"
               [class]="
                 idx === activeIndex()
-                  ? 'border-light-secondary border-2 shadow-md'
-                  : 'border-light-outline-variant shadow-sm hover:border-light-primary'
+                  ? isPlaying()
+                    ? 'border-light-secondary border-2 shadow-lg ring-4 ring-light-secondary-container/35 task-card-playing'
+                    : 'border-light-secondary border-2 shadow-md'
+                  : isPlaying() && idx > activeIndex()
+                    ? 'border-light-outline-variant shadow-sm opacity-75 hover:opacity-100 hover:border-light-primary'
+                    : 'border-light-outline-variant shadow-sm hover:border-light-primary'
               "
             >
+              <!-- Animated Step Progress Strip on Active Card when Playing -->
+              @if (isPlaying() && idx === activeIndex()) {
+                @for (tick of [activeIndex()]; track tick) {
+                  <div
+                    class="absolute top-0 left-0 right-0 h-1.5 bg-light-secondary-container task-card-progress"
+                    [style.--step-duration]="intervalMs() + 'ms'"
+                  ></div>
+                }
+              }
+
               <div class="flex flex-col gap-3">
                 <div class="flex items-center justify-between gap-2">
                   <span
-                    class="w-8 h-8 rounded-full flex items-center justify-center font-headline text-label-lg tabular-nums"
+                    class="w-8 h-8 rounded-full flex items-center justify-center font-headline text-label-lg tabular-nums transition-colors duration-flow-pulse"
                     [class]="
                       idx === activeIndex()
                         ? 'bg-light-secondary-container text-light-on-secondary-container'
-                        : 'bg-light-primary text-light-on-primary'
+                        : isPlaying() && idx < activeIndex()
+                          ? 'bg-success text-on-success'
+                          : 'bg-light-primary text-light-on-primary'
                     "
+                    [class.step-active-pulse]="isPlaying() && idx === activeIndex()"
                   >
-                    {{ t.id }}
+                    @if (isPlaying() && idx < activeIndex()) {
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                    } @else {
+                      {{ t.id }}
+                    }
                   </span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface-variant tabular-nums">
-                    {{ t.time }}
-                  </span>
+                  <div class="flex items-center gap-1.5">
+                    @if (isPlaying() && idx === activeIndex()) {
+                      <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-mono text-label-sm">
+                        LIVE
+                      </span>
+                    }
+                    <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+                      {{ t.time }}
+                    </span>
+                  </div>
                 </div>
 
                 <div>
@@ -439,6 +500,14 @@
           }
         </div>
       </section>
+
+      <!-- 10-Person Team · 1-Month Productivity Impact Section -->
+      <app-team-productivity
+        [config]="data.teamProductivity"
+        [tasks]="data.tasks"
+        [lang]="lang()"
+        [dict]="i18n"
+      />
 
       <!-- Interactive Workbench: Client Mode vs Tech Team Mode -->
       @if (viewMode() === 'client') {
