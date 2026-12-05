@@ -6,10 +6,11 @@ import {
   NbfcTask,
   TeamProductivityConfig,
 } from '../../models/nbfc-workflow.model';
+import { TaskIconComponent } from '../task-icon/task-icon.component';
 
 @Component({
   selector: 'app-team-productivity',
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, TaskIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section
@@ -144,9 +145,12 @@ import {
           @for (row of taskBreakdown(); track row.id) {
             <div class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-mono text-label-sm tabular-nums">
-                  {{ row.id }}
-                </span>
+                <div class="flex items-center gap-1.5">
+                  <app-task-icon [taskId]="row.id" size="sm" />
+                  <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+                    #{{ row.id }}
+                  </span>
+                </div>
                 <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-mono text-label-sm tabular-nums">
                   -{{ row.savedHours | number: '1.0-0' }}h
                 </span>

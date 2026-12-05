@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="shieldGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#002857" />
+      <stop offset="100%" stop-color="#1A3E72" />
+    </linearGradient>
+    <linearGradient id="goldSpark" x1="36" y1="10" x2="54" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD180" />
+      <stop offset="100%" stop-color="#FFA938" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#shieldGrad)" />
+  <rect x="5" y="5" width="54" height="54" rx="13" stroke="#AAC7FF" stroke-opacity="0.28" stroke-width="1.5" />
+  <!-- Rising NBFC Ledger Bars -->
+  <rect x="16" y="34" width="7" height="14" rx="2" fill="#D7E3FF" />
+  <rect x="27" y="26" width="7" height="22" rx="2" fill="#FFFFFF" />
+  <rect x="38" y="18" width="7" height="30" rx="2" fill="#0B6B4D" stroke="#D6F5E8" stroke-width="1.2" />
+  <!-- Trend line & AI Spark -->
+  <path d="M16 28L28 20L36 22L47 13" stroke="url(#goldSpark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M49 9L50.8 13.2L55 15L50.8 16.8L49 21L47.2 16.8L43 15L47.2 13.2L49 9Z" fill="url(#goldSpark)" />
+</svg>

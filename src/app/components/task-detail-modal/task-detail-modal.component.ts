@@ -11,9 +11,11 @@ import {
   viewChild,
 } from '@angular/core';
 import { I18nDictionary, LanguageCode, ModalTab, NbfcTask, ViewMode } from '../../models/nbfc-workflow.model';
+import { TaskIconComponent } from '../task-icon/task-icon.component';
 
 @Component({
   selector: 'app-task-detail-modal',
+  imports: [TaskIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <dialog
@@ -30,12 +32,7 @@ import { I18nDictionary, LanguageCode, ModalTab, NbfcTask, ViewMode } from '../.
           <!-- Modal Header -->
           <header class="flex items-start justify-between gap-4 p-5 sm:p-6 border-b border-light-outline-variant bg-light-surface-container-low">
             <div class="flex items-start gap-3">
-              <div
-                id="modal-step-badge"
-                class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-lg shrink-0 tabular-nums"
-              >
-                {{ currentTask.id }}
-              </div>
+              <app-task-icon id="modal-step-badge" [taskId]="currentTask.id" [active]="true" size="lg" />
               <div>
                 <div class="flex items-center gap-2 flex-wrap">
                   <span

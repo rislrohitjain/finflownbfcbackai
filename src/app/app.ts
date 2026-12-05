@@ -9,8 +9,10 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { BrandLogoComponent } from './components/brand-logo/brand-logo.component';
 import { ClientWorkbenchComponent } from './components/client-workbench/client-workbench.component';
 import { TaskDetailModalComponent } from './components/task-detail-modal/task-detail-modal.component';
+import { TaskIconComponent } from './components/task-icon/task-icon.component';
 import { TeamProductivityComponent } from './components/team-productivity/team-productivity.component';
 import { TechWorkbenchComponent } from './components/tech-workbench/tech-workbench.component';
 import { VisitorCounterComponent } from './components/visitor-counter/visitor-counter.component';
@@ -20,6 +22,8 @@ import { WorkflowDataService } from './services/workflow-data.service';
 @Component({
   selector: 'app-root',
   imports: [
+    BrandLogoComponent,
+    TaskIconComponent,
     VisitorCounterComponent,
     TaskDetailModalComponent,
     ClientWorkbenchComponent,

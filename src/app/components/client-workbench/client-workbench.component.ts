@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { I18nDictionary, LanguageCode, NbfcTask } from '../../models/nbfc-workflow.model';
+import { TaskIconComponent } from '../task-icon/task-icon.component';
 
 @Component({
   selector: 'app-client-workbench',
+  imports: [TaskIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (task(); as currentTask) {
@@ -13,9 +15,7 @@ import { I18nDictionary, LanguageCode, NbfcTask } from '../../models/nbfc-workfl
       >
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-4">
           <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-headline text-title-md tabular-nums">
-              {{ currentTask.id }}
-            </span>
+            <app-task-icon [taskId]="currentTask.id" [active]="true" size="lg" />
             <div>
               <span class="font-mono text-label-sm text-light-primary">{{ currentTask.time }} · {{ currentTask.sla }}</span>
               <h3 class="font-headline text-title-lg text-light-on-surface">

@@ -9,9 +9,11 @@ import {
   signal,
 } from '@angular/core';
 import { I18nDictionary, LanguageCode, NbfcTask } from '../../models/nbfc-workflow.model';
+import { TaskIconComponent } from '../task-icon/task-icon.component';
 
 @Component({
   selector: 'app-tech-workbench',
+  imports: [TaskIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (task(); as currentTask) {
@@ -22,9 +24,7 @@ import { I18nDictionary, LanguageCode, NbfcTask } from '../../models/nbfc-workfl
       >
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-4">
           <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center font-mono text-title-md tabular-nums">
-              0{{ currentTask.id }}
-            </span>
+            <app-task-icon [taskId]="currentTask.id" [active]="true" size="lg" />
             <div>
               <span class="font-mono text-label-sm text-light-primary">
                 {{ dict().techWorkbenchTitle }} · {{ currentTask.time }}

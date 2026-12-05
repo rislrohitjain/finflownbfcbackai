@@ -27,19 +27,21 @@
     <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">{{ data.meta.headerIcon }}</span>
-          </div>
+          <app-brand-logo />
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="font-headline text-title-lg text-light-on-surface">{{ data.meta.appTitle }}</h1>
-              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-primary tabular-nums">
-                {{ data.meta.organizationBadge }}
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-primary tabular-nums">
+                <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span>{{ data.meta.organizationBadge }}</span>
               </span>
             </div>
-            <p class="font-body text-body-md text-light-on-surface-variant">
+            <p class="font-body text-body-md text-light-on-surface-variant flex items-center gap-1.5 flex-wrap">
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+                {{ data.meta.executiveInitials ?? 'HJ' }}
+              </span>
               <span class="font-semibold text-light-on-surface">{{ data.meta.executiveName }}</span>
-              · {{ data.meta.executiveRole }} ·
+              <span>· {{ data.meta.executiveRole }} ·</span>
               <span class="font-mono text-label-sm tabular-nums">{{ data.meta.shiftWindow }}</span>
             </p>
           </div>
@@ -413,23 +415,30 @@
 
               <div class="flex flex-col gap-3">
                 <div class="flex items-center justify-between gap-2">
-                  <span
-                    class="w-8 h-8 rounded-full flex items-center justify-center font-headline text-label-lg tabular-nums transition-colors duration-flow-pulse"
-                    [class]="
-                      idx === activeIndex()
-                        ? 'bg-light-secondary-container text-light-on-secondary-container'
-                        : isPlaying() && idx < activeIndex()
-                          ? 'bg-success text-on-success'
-                          : 'bg-light-primary text-light-on-primary'
-                    "
-                    [class.step-active-pulse]="isPlaying() && idx === activeIndex()"
-                  >
-                    @if (isPlaying() && idx < activeIndex()) {
-                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
-                    } @else {
-                      {{ t.id }}
-                    }
-                  </span>
+                  <div class="flex items-center gap-2">
+                    <app-task-icon
+                      [taskId]="t.id"
+                      [active]="idx === activeIndex()"
+                      size="md"
+                    />
+                    <span
+                      class="w-6 h-6 rounded-full flex items-center justify-center font-mono text-label-sm tabular-nums transition-colors duration-flow-pulse"
+                      [class]="
+                        idx === activeIndex()
+                          ? 'bg-light-secondary-container text-light-on-secondary-container font-semibold'
+                          : isPlaying() && idx < activeIndex()
+                            ? 'bg-success text-on-success'
+                            : 'bg-light-surface-container-high text-light-on-surface'
+                      "
+                      [class.step-active-pulse]="isPlaying() && idx === activeIndex()"
+                    >
+                      @if (isPlaying() && idx < activeIndex()) {
+                        <span class="material-symbols-outlined text-label-md" aria-hidden="true">check</span>
+                      } @else {
+                        {{ t.id }}
+                      }
+                    </span>
+                  </div>
                   <div class="flex items-center gap-1.5">
                     @if (isPlaying() && idx === activeIndex()) {
                       <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-mono text-label-sm">

@@ -9,6 +9,7 @@ export interface WorkflowMeta {
   appTitle: string;
   organizationBadge: string;
   executiveName: string;
+  executiveInitials?: string;
   executiveRole: string;
   shiftWindow: string;
   headerIcon: string;
