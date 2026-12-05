@@ -74,6 +74,6 @@ export class VisitorCounterComponent {
   }
 
   protected simulateNewVisit(): void {
-    this.counter.recordVisit(true);
+    this.counter.recordVisit();
   }
 }

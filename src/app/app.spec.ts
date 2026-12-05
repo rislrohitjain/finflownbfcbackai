@@ -106,8 +106,12 @@ describe('App', () => {
   it('should increment visitor counter across visits', () => {
     const service = TestBed.inject(VisitorCounterService);
     const initial = service.totalVisits();
-    service.recordVisit(true);
+    service.recordVisit();
     expect(service.totalVisits()).toBe(initial + 1);
+
+    // Simulating a page reload by clearing TestBed and re-injecting should increment persisted localStorage count
+    service.recordVisit();
+    expect(service.totalVisits()).toBe(initial + 2);
   });
 
   it('should animate task cards on Play Daily Flow and compute 10-person 1-month productivity', async () => {

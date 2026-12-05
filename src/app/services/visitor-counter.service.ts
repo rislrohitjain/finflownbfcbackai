@@ -1,5 +1,5 @@
-import { DestroyRef, Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { DestroyRef, Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 
 interface VisitorStoragePayload {
   totalVisits: number;
@@ -10,7 +10,6 @@ interface VisitorStoragePayload {
 }
 
 const STORAGE_KEY = 'finflow_nbfc_visitor_stats_v1';
-const SESSION_KEY = 'finflow_nbfc_session_counted_v1';
 const CHANNEL_NAME = 'finflow_nbfc_live_visitors';
 
 @Injectable({ providedIn: 'root' })
@@ -46,7 +45,7 @@ export class VisitorCounterService {
     return Math.random().toString(36).slice(2, 10).toUpperCase();
   }
 
-  recordVisit(forceIncrement = false): void {
+  recordVisit(): void {
     const today = this.todayKey();
     const nowIso = new Date().toISOString();
 
@@ -74,21 +73,11 @@ export class VisitorCounterService {
         };
       }
 
-      const alreadyCountedThisSession = sessionStorage.getItem(SESSION_KEY) === '1';
-      if (forceIncrement || !alreadyCountedThisSession || payload.totalVisits === 0) {
-        payload.totalVisits += 1;
-        payload.dailyVisits = payload.dailyDate === today ? payload.dailyVisits + 1 : 1;
-        payload.dailyDate = today;
-        payload.lastVisitedAt = nowIso;
-        sessionStorage.setItem(SESSION_KEY, '1');
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-      } else if (payload.dailyDate !== today) {
-        payload.dailyDate = today;
-        payload.dailyVisits = 1;
-        payload.totalVisits += 1;
-        payload.lastVisitedAt = nowIso;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-      }
+      payload.totalVisits += 1;
+      payload.dailyVisits = payload.dailyDate === today ? payload.dailyVisits + 1 : 1;
+      payload.dailyDate = today;
+      payload.lastVisitedAt = nowIso;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
       payload.totalVisits = Math.max(1, payload.totalVisits + 1);
       payload.dailyVisits = Math.max(1, payload.dailyVisits + 1);
@@ -98,6 +87,13 @@ export class VisitorCounterService {
     this.todayVisits.set(payload.dailyVisits);
     this.visitorId.set(payload.uniqueVisitorId);
     this.lastVisitedAt.set(payload.lastVisitedAt);
+
+    this.channel?.postMessage({
+      type: 'SYNC',
+      tabId: this.tabId,
+      total: payload.totalVisits,
+      today: payload.dailyVisits,
+    });
   }
 
   private setupLiveTabPresence(): void {
@@ -106,26 +102,60 @@ export class VisitorCounterService {
     }
 
     this.channel = new BroadcastChannel(CHANNEL_NAME);
-    this.channel.onmessage = (event: MessageEvent<{ type: string; tabId: string; total?: number }>) => {
+    this.channel.onmessage = (
+      event: MessageEvent<{ type: string; tabId: string; total?: number; today?: number }>,
+    ) => {
       const msg = event.data;
       if (!msg?.tabId) return;
 
       if (msg.type === 'HELLO') {
         this.activeTabIds.add(msg.tabId);
         this.activeViewers.set(this.activeTabIds.size);
-        this.channel?.postMessage({ type: 'ACK', tabId: this.tabId });
+        this.channel?.postMessage({
+          type: 'ACK',
+          tabId: this.tabId,
+          total: this.totalVisits(),
+          today: this.todayVisits(),
+        });
       } else if (msg.type === 'ACK') {
         this.activeTabIds.add(msg.tabId);
         this.activeViewers.set(this.activeTabIds.size);
       } else if (msg.type === 'BYE') {
         this.activeTabIds.delete(msg.tabId);
         this.activeViewers.set(Math.max(1, this.activeTabIds.size));
-      } else if (msg.type === 'SYNC' && typeof msg.total === 'number') {
-        this.totalVisits.set(msg.total);
+      } else if (msg.type === 'SYNC') {
+        if (typeof msg.total === 'number') this.totalVisits.set(msg.total);
+        if (typeof msg.today === 'number') this.todayVisits.set(msg.today);
       }
     };
 
-    this.channel.postMessage({ type: 'HELLO', tabId: this.tabId });
+    this.channel.postMessage({
+      type: 'HELLO',
+      tabId: this.tabId,
+    });
+    this.channel.postMessage({
+      type: 'SYNC',
+      tabId: this.tabId,
+      total: this.totalVisits(),
+      today: this.todayVisits(),
+    });
+
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY && e.newValue) {
+        try {
+          const parsed = JSON.parse(e.newValue) as Partial<VisitorStoragePayload>;
+          if (typeof parsed.totalVisits === 'number') {
+            this.totalVisits.set(parsed.totalVisits);
+          }
+          if (typeof parsed.dailyVisits === 'number') {
+            this.todayVisits.set(parsed.dailyVisits);
+          }
+        } catch {
+          // ignore invalid JSON
+        }
+      }
+    };
+    window.addEventListener('storage', onStorage);
 
     const onBeforeUnload = () => {
       this.channel?.postMessage({ type: 'BYE', tabId: this.tabId });
@@ -133,6 +163,7 @@ export class VisitorCounterService {
     window.addEventListener('beforeunload', onBeforeUnload);
 
     this.destroyRef.onDestroy(() => {
+      window.removeEventListener('storage', onStorage);
       window.removeEventListener('beforeunload', onBeforeUnload);
       this.channel?.postMessage({ type: 'BYE', tabId: this.tabId });
       this.channel?.close();
