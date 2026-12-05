@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --color-success: #0B6B4D;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #D6F5E8;
+  --color-on-success-container: #053D2B;
+  --color-warning: #9A5B00;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FFE8C7;
+  --color-on-warning-container: #4D2C00;
+
+  --color-light-primary: #002857;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #1A3E72;
+  --color-light-on-primary-container: #D7E3FF;
+  --color-light-secondary: #875200;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FFA938;
+  --color-light-on-secondary-container: #3B2100;
+  --color-light-tertiary: #422000;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #623200;
+  --color-light-on-tertiary-container: #FFDCC3;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #F8FAFB;
+  --color-light-on-background: #191C1D;
+  --color-light-surface: #F8FAFB;
+  --color-light-surface-dim: #D8DADB;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F2F4F5;
+  --color-light-surface-container: #ECEEEF;
+  --color-light-surface-container-high: #E6E8E9;
+  --color-light-surface-container-highest: #E1E3E4;
+  --color-light-on-surface: #191C1D;
+  --color-light-surface-variant: #E0E2ED;
+  --color-light-on-surface-variant: #43474F;
+  --color-light-outline: #747780;
+  --color-light-outline-variant: #C4C6D1;
+  --color-light-inverse-surface: #2E3132;
+  --color-light-inverse-on-surface: #EFF1F2;
+  --color-light-inverse-primary: #AAC7FF;
+
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --font-display: "Manrope", "Noto Sans Devanagari", sans-serif;
+  --font-headline: "Manrope", "Noto Sans Devanagari", sans-serif;
+  --font-title: "Manrope", "Noto Sans Devanagari", sans-serif;
+  --font-body: "Source Sans 3", "Noto Sans Devanagari", sans-serif;
+  --font-label: "Manrope", "Noto Sans Devanagari", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 48px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 800;
+
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 34px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 800;
+
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.15px;
+  --text-headline-md--font-weight: 700;
+
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 24px;
+  --text-title-lg--font-weight: 700;
+
+  --text-title-md: 15px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 21px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.25px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.3px;
+  --text-label-sm--font-weight: 600;
+
+  --transition-duration-state-change: 120ms;
+  --transition-duration-flow-pulse: 450ms;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+body {
+  font-family: "Source Sans 3", "Noto Sans Devanagari", sans-serif;
+}
+
+.font-headline,
+.font-display,
+.font-title,
+.font-label {
+  font-family: "Manrope", "Noto Sans Devanagari", sans-serif;
+}
+
+@keyframes flowPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+}
+
+@keyframes eqBar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.step-active-pulse {
+  animation: flowPulse 1.6s ease-in-out infinite;
+}
+
+.eq-bar-1 {
+  animation: eqBar 0.7s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+.eq-bar-2 {
+  animation: eqBar 0.7s ease-in-out 0.2s infinite;
+  transform-origin: bottom;
+}
+
+.eq-bar-3 {
+  animation: eqBar 0.7s ease-in-out 0.4s infinite;
+  transform-origin: bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-active-pulse,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3 {
+    animation: none;
+  }
+}
+
+dialog::backdrop {
+  background-color: rgba(25, 28, 29, 0.55);
+}

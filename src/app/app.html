@@ -1,0 +1,545 @@
+@if (workflowResource.isLoading()) {
+  <div class="min-h-screen flex items-center justify-center bg-light-surface text-light-on-surface p-6">
+    <div class="flex items-center gap-3 px-5 py-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+      <span class="w-3 h-3 rounded-full bg-light-secondary-container animate-ping"></span>
+      <span class="font-label text-label-lg text-light-primary">Loading NBFC Ops &amp; AI Blueprint...</span>
+    </div>
+  </div>
+} @else if (workflowResource.error()) {
+  <div class="min-h-screen flex items-center justify-center bg-light-surface text-light-on-surface p-6">
+    <div class="max-w-md w-full p-6 rounded-lg bg-light-error-container border border-light-outline-variant flex flex-col gap-3">
+      <h1 class="font-headline text-headline-md text-light-on-error-container">Unable to load workflow JSON</h1>
+      <p class="font-body text-body-md text-light-on-error-container">
+        Please check that <code>/data/nbfc-workflow.json</code> is accessible and try again.
+      </p>
+      <button
+        type="button"
+        (click)="reloadData()"
+        class="self-start px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md"
+      >
+        Retry
+      </button>
+    </div>
+  </div>
+} @else if (workflow(); as data) {
+  @if (dict(); as i18n) {
+    <!-- Top Executive Navigation Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">{{ data.meta.headerIcon }}</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-headline text-title-lg text-light-on-surface">{{ data.meta.appTitle }}</h1>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-primary tabular-nums">
+                {{ data.meta.organizationBadge }}
+              </span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              <span class="font-semibold text-light-on-surface">{{ data.meta.executiveName }}</span>
+              · {{ data.meta.executiveRole }} ·
+              <span class="font-mono text-label-sm tabular-nums">{{ data.meta.shiftWindow }}</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <!-- Two-View Mode Switcher: Client View vs Tech Team -->
+          <div
+            role="group"
+            aria-label="Audience view mode"
+            class="inline-flex p-1 rounded-full bg-light-surface-container border border-light-outline-variant gap-1"
+          >
+            <button
+              type="button"
+              data-testid="view-mode-client"
+              (click)="setViewMode('client')"
+              [class]="
+                viewMode() === 'client'
+                  ? 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-success text-on-success font-label text-label-md transition-colors duration-state-change'
+                  : 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change'
+              "
+            >
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">business_center</span>
+              <span>{{ i18n.clientViewBtn }}</span>
+            </button>
+            <button
+              type="button"
+              data-testid="view-mode-tech"
+              (click)="setViewMode('tech')"
+              [class]="
+                viewMode() === 'tech'
+                  ? 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change'
+                  : 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change'
+              "
+            >
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">code</span>
+              <span>{{ i18n.techViewBtn }}</span>
+            </button>
+          </div>
+
+          <!-- Frontend Visitor Counter -->
+          <app-visitor-counter
+            [visitorLabel]="i18n.visitorLabel"
+            [todayLabel]="i18n.todayLabel"
+            [liveLabel]="i18n.liveLabel"
+          />
+
+          <!-- Language Switcher -->
+          <div class="flex items-center gap-2" role="group" aria-label="Language selection">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant hidden sm:inline-block" aria-hidden="true">
+              translate
+            </span>
+            <div class="inline-flex p-1 rounded-full bg-light-surface-container border border-light-outline-variant gap-1">
+              <button
+                type="button"
+                (click)="setLanguage('both')"
+                [class]="
+                  lang() === 'both'
+                    ? 'px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change'
+                    : 'px-3 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change'
+                "
+              >
+                EN + हिं
+              </button>
+              <button
+                type="button"
+                (click)="setLanguage('en')"
+                [class]="
+                  lang() === 'en'
+                    ? 'px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change'
+                    : 'px-3 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change'
+                "
+              >
+                English
+              </button>
+              <button
+                type="button"
+                (click)="setLanguage('hi')"
+                [class]="
+                  lang() === 'hi'
+                    ? 'px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change'
+                    : 'px-3 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change'
+                "
+              >
+                हिंदी
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col gap-6 sm:gap-8">
+      <!-- Hero & Shift Overview + Playable Control Bar -->
+      <section
+        aria-labelledby="hero-heading"
+        class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-6"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+                <span>{{ i18n.heroBadge }}</span>
+              </div>
+              <span
+                data-testid="active-view-badge"
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-label-sm border"
+                [class]="
+                  viewMode() === 'client'
+                    ? 'bg-light-surface-container-low border-success/40 text-success'
+                    : 'bg-light-surface-container-low border-light-primary/40 text-light-primary'
+                "
+              >
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">
+                  {{ viewMode() === 'client' ? 'business_center' : 'code' }}
+                </span>
+                <span>{{ viewMode() === 'client' ? i18n.clientViewBadge : i18n.techViewBadge }}</span>
+              </span>
+            </div>
+
+            <h2 id="hero-heading" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+              {{ i18n.heroTitle }}
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+              {{ i18n.heroSubtitle }}
+            </p>
+          </div>
+
+          <!-- Glanceable Shift KPIs -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+            <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+              <p class="font-label text-label-md text-light-on-surface-variant">{{ i18n[data.kpis.manual.labelKey] }}</p>
+              <p class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1">{{ data.kpis.manual.value }}</p>
+              <p class="font-body text-body-md text-light-on-surface-variant">{{ i18n[data.kpis.manual.subKey] }}</p>
+            </div>
+            <div class="p-4 rounded-md bg-success-container border border-light-outline-variant">
+              <p class="font-label text-label-md text-on-success-container">{{ i18n[data.kpis.ai.labelKey] }}</p>
+              <p class="font-headline text-headline-md text-on-success-container tabular-nums mt-1">{{ data.kpis.ai.value }}</p>
+              <p class="font-body text-body-md text-on-success-container">{{ i18n[data.kpis.ai.subKey] }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Play / Pause Flow Controller -->
+        <div class="pt-5 border-t border-light-outline-variant flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                id="play-pause-btn"
+                type="button"
+                (click)="togglePlay()"
+                class="inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary active:scale-[0.98]"
+              >
+                <span
+                  id="play-icon"
+                  class="material-symbols-outlined text-title-lg"
+                  aria-hidden="true"
+                  style="font-variation-settings: 'FILL' 1"
+                >
+                  {{ isPlaying() ? 'pause' : 'play_arrow' }}
+                </span>
+                @if (isPlaying()) {
+                  <span id="play-eq" class="inline-flex items-end gap-0.5 h-3.5" aria-hidden="true">
+                    <span class="w-1 h-3.5 rounded-full bg-light-on-secondary-container eq-bar-1"></span>
+                    <span class="w-1 h-3.5 rounded-full bg-light-on-secondary-container eq-bar-2"></span>
+                    <span class="w-1 h-3.5 rounded-full bg-light-on-secondary-container eq-bar-3"></span>
+                  </span>
+                }
+                <span id="play-label">{{ isPlaying() ? i18n.pauseLabel : i18n.playLabel }}</span>
+                @if (isPlaying()) {
+                  <span
+                    id="play-timer-pill"
+                    class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest text-light-on-surface font-mono text-label-sm tabular-nums"
+                  >
+                    {{ intervalSecondsLabel() }}
+                  </span>
+                }
+              </button>
+
+              <button
+                id="prev-step-btn"
+                type="button"
+                aria-label="Previous step"
+                (click)="prevStep()"
+                class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-high"
+              >
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">skip_previous</span>
+              </button>
+
+              <button
+                id="next-step-btn"
+                type="button"
+                aria-label="Next step"
+                (click)="nextStep()"
+                class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-high"
+              >
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">skip_next</span>
+              </button>
+
+              <button
+                id="reset-flow-btn"
+                type="button"
+                (click)="resetFlow()"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container-low"
+              >
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">replay</span>
+                <span>{{ i18n.resetLabel }}</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button
+                id="speed-toggle-btn"
+                type="button"
+                (click)="toggleSpeed()"
+                class="px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface hover:bg-light-surface-container-high tabular-nums"
+              >
+                Speed: {{ speed() }}x
+              </button>
+              @if (activeTask(); as current) {
+                <div class="px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-mono text-label-sm tabular-nums flex items-center gap-2">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+                  <span id="live-clock-readout">Step {{ current.id }}/{{ data.tasks.length }} · {{ current.time }}</span>
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Animated Numbered Progress Rail -->
+          <div class="relative pt-2 pb-1">
+            <div class="hidden sm:block absolute top-6 left-6 right-6 h-1.5 bg-light-surface-container-high rounded-full overflow-hidden">
+              <div
+                id="flow-progress-bar"
+                class="h-full bg-light-secondary-container transition-all duration-flow-pulse"
+                [style.width.%]="progressPercent()"
+              ></div>
+            </div>
+            <div class="grid grid-cols-5 gap-2 relative z-10" id="timeline-pills">
+              @for (t of data.tasks; track t.id; let idx = $index) {
+                <button
+                  type="button"
+                  (click)="selectStep(idx)"
+                  class="flex flex-col items-center gap-1.5 group focus:outline-none"
+                >
+                  <span
+                    class="w-9 h-9 rounded-full flex items-center justify-center font-headline text-label-lg tabular-nums transition-colors duration-flow-pulse"
+                    [class]="
+                      idx === activeIndex()
+                        ? 'bg-light-secondary-container text-light-on-secondary-container border-2 border-light-secondary step-active-pulse'
+                        : idx < activeIndex()
+                          ? 'bg-light-primary text-light-on-primary border border-light-primary'
+                          : 'bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface'
+                    "
+                  >
+                    {{ t.id }}
+                  </span>
+                  <span
+                    class="font-mono text-label-sm tabular-nums hidden sm:inline"
+                    [class]="idx === activeIndex() ? 'text-light-primary font-semibold' : 'text-light-on-surface-variant'"
+                  >
+                    {{ t.time }}
+                  </span>
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- Live Step Execution Ticker -->
+          @if (activeTask(); as current) {
+            <div class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0" id="ticker-dot"></span>
+                <p class="font-body text-body-md text-light-on-surface">
+                  <span class="font-label text-label-md text-light-primary mr-1" id="ticker-action-label">
+                    {{ i18n.activeLabel }}
+                  </span>
+                  <span id="ticker-text">{{ tickerText() }}</span>
+                </p>
+              </div>
+              <span
+                class="font-mono text-label-sm text-on-success-container bg-success-container px-2.5 py-0.5 rounded-full tabular-nums"
+                id="ticker-ai-badge"
+              >
+                {{ viewMode() === 'client' ? current.sla : 'AI: ' + current.aiBadge }}
+              </span>
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- 5-Step Daily Flow Cards -->
+      <section aria-labelledby="flow-section-heading" class="flex flex-col gap-4">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 id="flow-section-heading" class="font-headline text-headline-md text-light-on-surface">
+              {{ i18n.flowHeading }}
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              {{ i18n.flowSubheading }}
+            </p>
+          </div>
+          <button
+            id="inspect-active-btn"
+            type="button"
+            (click)="openTaskModal(activeIndex())"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">open_in_new</span>
+            <span>{{ i18n.inspectActive }}</span>
+          </button>
+        </div>
+
+        <div id="tasks-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4 items-stretch">
+          @for (t of data.tasks; track t.id; let idx = $index) {
+            <article
+              (click)="selectStep(idx)"
+              class="bg-light-surface-container-lowest border rounded-lg p-5 flex flex-col justify-between gap-4 cursor-pointer transition-colors duration-flow-pulse"
+              [class]="
+                idx === activeIndex()
+                  ? 'border-light-secondary border-2 shadow-md'
+                  : 'border-light-outline-variant shadow-sm hover:border-light-primary'
+              "
+            >
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span
+                    class="w-8 h-8 rounded-full flex items-center justify-center font-headline text-label-lg tabular-nums"
+                    [class]="
+                      idx === activeIndex()
+                        ? 'bg-light-secondary-container text-light-on-secondary-container'
+                        : 'bg-light-primary text-light-on-primary'
+                    "
+                  >
+                    {{ t.id }}
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+                    {{ t.time }}
+                  </span>
+                </div>
+
+                <div>
+                  @if (lang() === 'en') {
+                    <h3 class="font-title text-title-md text-light-on-surface text-balance">{{ t.titleEn }}</h3>
+                  } @else if (lang() === 'hi') {
+                    <h3 class="font-title text-title-md text-light-on-surface text-balance">{{ t.titleHi }}</h3>
+                  } @else {
+                    <h3 class="font-title text-title-md text-light-on-surface text-balance">{{ t.titleEn }}</h3>
+                    <p class="font-body text-body-md text-light-primary font-semibold mt-0.5 text-balance">{{ t.titleHi }}</p>
+                  }
+                </div>
+
+                <p class="font-body text-body-md text-light-on-surface-variant text-balance">
+                  @if (viewMode() === 'client') {
+                    {{ lang() === 'hi' ? t.clientOutcomeHi : t.clientOutcomeEn }}
+                  } @else {
+                    {{ lang() === 'hi' ? t.shortHi : t.shortEn }}
+                  }
+                </p>
+
+                @if (viewMode() === 'tech') {
+                  <div class="flex flex-wrap gap-1.5">
+                    @for (tool of t.tools; track tool) {
+                      <span class="px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface">
+                        {{ tool }}
+                      </span>
+                    }
+                  </div>
+                  <div class="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+                    <span>{{ t.aiBadge }}</span>
+                  </div>
+                } @else {
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">bolt</span>
+                      <span>{{ t.sla }}</span>
+                    </span>
+                    <span class="font-mono text-label-sm text-light-primary tabular-nums">
+                      {{ completedCountForTask(t.id) }}/{{ t.substeps.length }}
+                    </span>
+                  </div>
+                }
+              </div>
+
+              <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+                <button
+                  type="button"
+                  (click)="$event.stopPropagation(); openTaskModal(idx)"
+                  class="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:underline"
+                >
+                  <span>{{ i18n.readMore }}</span>
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </article>
+          }
+        </div>
+      </section>
+
+      <!-- Interactive Workbench: Client Mode vs Tech Team Mode -->
+      @if (viewMode() === 'client') {
+        <app-client-workbench
+          [task]="activeTask()"
+          [lang]="lang()"
+          [dict]="i18n"
+          [completedSteps]="activeCompletedSteps()"
+          (toggleStep)="activeTask() && toggleSubstepForTask(activeTask()!.id, $event)"
+          (openDetails)="openTaskModal(activeIndex())"
+        />
+      } @else {
+        <app-tech-workbench
+          [task]="activeTask()"
+          [lang]="lang()"
+          [dict]="i18n"
+          (openDetails)="openTaskModal(activeIndex())"
+        />
+
+        <!-- 4-Layer Angular 21 + AI Fullstack Architecture (Tech Team Only) -->
+        <section
+          aria-labelledby="ai-arch-heading"
+          data-testid="tech-architecture"
+          class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-6"
+        >
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-primary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">{{ data.architecture.badgeIcon }}</span>
+                <span>{{ data.architecture.badge }}</span>
+              </div>
+              <h2 id="ai-arch-heading" class="font-headline text-headline-md text-light-on-surface">
+                {{ i18n.archHeading }}
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+                {{ i18n.archSubheading }}
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+            @for (layer of data.architecture.layers; track layer.number) {
+              <article class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span
+                    class="w-8 h-8 rounded-DEFAULT flex items-center justify-center font-mono text-label-md"
+                    [class]="
+                      layer.tone === 'secondary'
+                        ? 'bg-light-secondary text-light-on-secondary'
+                        : layer.tone === 'success'
+                          ? 'bg-success text-on-success'
+                          : 'bg-light-primary text-light-on-primary'
+                    "
+                  >
+                    {{ layer.number }}
+                  </span>
+                  <span
+                    class="material-symbols-outlined text-title-lg"
+                    aria-hidden="true"
+                    [class]="
+                      layer.tone === 'secondary'
+                        ? 'text-light-secondary'
+                        : layer.tone === 'success'
+                          ? 'text-success'
+                          : 'text-light-primary'
+                    "
+                  >
+                    {{ layer.icon }}
+                  </span>
+                </div>
+                <h3 class="font-title text-title-md text-light-on-surface">{{ i18n[layer.titleKey] }}</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">{{ i18n[layer.descKey] }}</p>
+                <div class="flex flex-wrap gap-1.5 mt-auto pt-2">
+                  @for (tag of layer.stack; track tag) {
+                    <span class="px-2 py-0.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-label-sm">
+                      {{ tag }}
+                    </span>
+                  }
+                </div>
+              </article>
+            }
+          </div>
+        </section>
+      }
+    </main>
+
+    <!-- Detailed Step & Task Modal Popup -->
+    <app-task-detail-modal
+      [isOpen]="modalOpen()"
+      [task]="modalTask()"
+      [totalTasks]="data.tasks.length"
+      [lang]="lang()"
+      [viewMode]="viewMode()"
+      [activeTab]="modalTab()"
+      [dict]="i18n"
+      [completedSteps]="modalCompletedSteps()"
+      (closeModal)="closeTaskModal()"
+      (tabChange)="setModalTab($event)"
+      (toggleStep)="modalTask() && toggleSubstepForTask(modalTask()!.id, $event)"
+      (prevTask)="prevModalTask()"
+      (nextTask)="nextModalTask()"
+    />
+  }
+}

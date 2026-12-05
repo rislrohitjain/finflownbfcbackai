@@ -1,0 +1,529 @@
+{
+  "meta": {
+    "title": "Hardik Jain — NBFC Back Office Daily Flow & AI Fullstack System",
+    "appTitle": "NBFC Ops & AI Blueprint",
+    "organizationBadge": "Kogta / Wonder HF Ops",
+    "executiveName": "Hardik Jain",
+    "executiveRole": "Back Office Sr. Executive",
+    "shiftWindow": "09:30 AM – 06:30 PM",
+    "headerIcon": "account_balance"
+  },
+  "kpis": {
+    "manual": {
+      "value": "~6.5 hrs",
+      "labelKey": "kpiManualLabel",
+      "subKey": "kpiManualSub"
+    },
+    "ai": {
+      "value": "~1.2 hrs",
+      "labelKey": "kpiAiLabel",
+      "subKey": "kpiAiSub"
+    }
+  },
+  "flowConfig": {
+    "speeds": [1, 2],
+    "intervalsMs": {
+      "1": 2600,
+      "2": 1300
+    },
+    "defaultLang": "both",
+    "defaultViewMode": "client"
+  },
+  "architecture": {
+    "badge": "Angular 21 + AI Fullstack Architecture",
+    "badgeIcon": "memory",
+    "layers": [
+      {
+        "number": "01",
+        "icon": "web",
+        "tone": "primary",
+        "titleKey": "layer1Title",
+        "descKey": "layer1Desc",
+        "stack": ["Angular 21", "Signals + Zoneless", "TypeScript 5.9", "Tailwind CSS v4"]
+      },
+      {
+        "number": "02",
+        "icon": "hub",
+        "tone": "primary",
+        "titleKey": "layer2Title",
+        "descKey": "layer2Desc",
+        "stack": ["FastAPI 3.12", "Temporal.io", "RxJS / httpResource", "BullMQ"]
+      },
+      {
+        "number": "03",
+        "icon": "psychology",
+        "tone": "secondary",
+        "titleKey": "layer3Title",
+        "descKey": "layer3Desc",
+        "stack": ["LangGraph", "Gemini 2.5 Pro", "PaddleOCR", "pgvector RAG"]
+      },
+      {
+        "number": "04",
+        "icon": "verified_user",
+        "tone": "success",
+        "titleKey": "layer4Title",
+        "descKey": "layer4Desc",
+        "stack": ["PostgreSQL 16", "Redis", "Docker + Nginx", "RBAC Audit"]
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": 1,
+      "time": "09:30 AM",
+      "titleEn": "Loan Disbursement & Pre-Sanction Verification",
+      "titleHi": "लोन डिस्बर्समेंट और प्री-सैंक्शन वेरिफिकेशन (IMD / Login)",
+      "shortEn": "Verify KYC, CIBIL/Experian bureau, property/vehicle valuation, e-Mandate & issue final DO in LOS.",
+      "shortHi": "KYC, CIBIL रिपोर्ट, प्रॉपर्टी/वाहन मूल्यांकन और NACH की पुष्टि कर LOS में अंतिम DO जारी करना।",
+      "clientOutcomeEn": "Loan files get verified in ~4 minutes instead of 45 minutes—zero typing mistakes and faster customer disbursement.",
+      "clientOutcomeHi": "लोन फाइलें 45 मिनट की जगह ~4 मिनट में सत्यापित होती हैं—बिना टाइपिंग गलती के तेज़ डिस्बर्समेंट।",
+      "manualMinutes": 45,
+      "aiMinutes": 4,
+      "tools": ["LOS", "LMS", "CIBIL / Experian"],
+      "aiBadge": "OCR + e-NACH Webhook",
+      "sla": "45m → 4m with AI",
+      "opsSummaryEn": "Verify Aadhaar, PAN, and CIBIL/Experian bureau reports; audit property or vehicle valuation papers; confirm NACH/e-Mandate registration; and release the final Disbursement Order (DO) in LOS.",
+      "opsSummaryHi": "KYC दस्तावेजों (आधार, पैन, CIBIL/ब्यूरो रिपोर्ट) का सत्यापन करना, प्रॉपर्टी या वाहन के मूल्यांकन कागजात जांचना, NACH/e-Mandate रजिस्ट्रेशन की पुष्टि करना और सिस्टम में अंतिम डिस्बर्समेंट ऑर्डर (DO) जारी करना।",
+      "substeps": [
+        {
+          "en": "Cross-check Aadhaar, PAN & Login IMD receipt in LOS",
+          "hi": "LOS में आधार, पैन और IMD रसीद का मिलान करें"
+        },
+        {
+          "en": "Validate CIBIL/Experian score & existing EMI obligations",
+          "hi": "CIBIL/Experian स्कोर और मौजूदा लोन दायित्व जांचें"
+        },
+        {
+          "en": "Verify Technical Valuation & Legal Title / Vehicle Invoice",
+          "hi": "टेक्निकल वैल्यूएशन और वाहन/प्रॉपर्टी कागजात की पुष्टि करें"
+        },
+        {
+          "en": "Confirm NPCI e-Mandate status & issue final Disbursement Order (DO)",
+          "hi": "e-Mandate की पुष्टि कर अंतिम DO जारी करें"
+        }
+      ],
+      "bottleneck": "Manual PDF cross-checking across LOS, CIBIL, and valuation reports takes 35–45 mins per file and causes typos in DO.",
+      "aiSummaryEn": "An Agentic Document Pipeline extracts KYC & valuation fields via PaddleOCR + Gemini 2.5 Pro, auto-scores bureau rules in FastAPI, verifies e-NACH via NPCI webhook, and prepares a 1-click DO draft in Angular 21 for Hardik.",
+      "aiSummaryHi": "AI OCR (PaddleOCR + Gemini 2.5 Pro) से सभी KYC और वैल्यूएशन डेटा अपने आप निकलता है, CIBIL नियम FastAPI से चेक होते हैं, और Angular डैशबोर्ड में 1-क्लिक DO ड्राफ्ट तैयार मिलता है।",
+      "aiPipeline": [
+        {
+          "stage": "1. Ingestion",
+          "desc": "Angular 21 upload / LOS webhook pushes KYC & valuation PDFs to AWS S3."
+        },
+        {
+          "stage": "2. Vision OCR",
+          "desc": "PaddleOCR + Gemini 2.5 Pro extracts PAN, Aadhaar, LTV & chassis/plot no."
+        },
+        {
+          "stage": "3. Rule Engine",
+          "desc": "FastAPI validates CIBIL thresholds & NPCI e-NACH mandate status."
+        },
+        {
+          "stage": "4. Human-in-Loop",
+          "desc": "Hardik reviews flagged mismatches in Angular Signals UI and clicks Approve DO."
+        }
+      ],
+      "aiStack": ["Angular 21", "FastAPI", "PaddleOCR", "Gemini 2.5 Pro", "Temporal.io"],
+      "snippet": "POST /api/v1/disbursement/verify-do\n{ \"loan_id\": \"KOG-88412\", \"kyc_match\": 0.99, \"cibil\": 748, \"enach\": \"ACTIVE\", \"action\": \"READY_FOR_DO\" }"
+    },
+    {
+      "id": 2,
+      "time": "11:30 AM",
+      "titleEn": "MIS Reporting & Portfolio Tracking",
+      "titleHi": "MIS रिपोर्टिंग और पोर्टफोलियो ट्रैकिंग",
+      "shortEn": "Prepare daily branch/regional MIS on login-to-sanction, disbursement targets, bounce rate & PAR/DPD.",
+      "shortHi": "लॉगिन-टू-सैंक्शन, डिस्बर्समेंट लक्ष्य, EMI बाउंस रेट और PAR/DPD बकेट की दैनिक MIS रिपोर्ट तैयार करना।",
+      "clientOutcomeEn": "Management receives instant, error-free branch MIS and EMI bounce alerts at 11:30 AM without manual Excel work.",
+      "clientOutcomeHi": "मैनेजमेंट को सुबह 11:30 बजे बिना मैनुअल Excel के तुरंत और सटीक ब्रांच MIS व बाउंस अलर्ट मिल जाते हैं।",
+      "manualMinutes": 60,
+      "aiMinutes": 3,
+      "tools": ["MS Excel (XLOOKUP/Pivot)", "BI Dashboard"],
+      "aiBadge": "NL2SQL + Auto Alerts",
+      "sla": "60m → 3m with AI",
+      "opsSummaryEn": "Compile daily branch & regional MIS reports covering login-to-sanction conversion, disbursement targets, EMI bounce rates, and portfolio health (PAR/DPD buckets) for Cluster & Regional Managers.",
+      "opsSummaryHi": "लॉगिन-टू-सैंक्शन कन्वर्जन, डिस्बर्समेंट लक्ष्य, EMI बाउंस रेट और पोर्टफोलियो की स्थिति (PAR/DPD बकेट) पर दैनिक ब्रांच/रीजनल MIS रिपोर्ट तैयार करना और क्लस्टर व रीजनल मैनेजरों को भेजना।",
+      "substeps": [
+        {
+          "en": "Pull raw login, sanction & bounce dumps from LOS/LMS",
+          "hi": "LOS/LMS से लॉगिन, सैंक्शन और बाउंस डेटा डाउनलोड करें"
+        },
+        {
+          "en": "Run Power Query & XLOOKUP to map branch & RM targets",
+          "hi": "Power Query और XLOOKUP से ब्रांच व RM लक्ष्य मैप करें"
+        },
+        {
+          "en": "Calculate PAR 30/60/90 DPD buckets & bounce percentages",
+          "hi": "PAR 30/60/90 DPD बकेट और बाउंस प्रतिशत निकालें"
+        },
+        {
+          "en": "Export summary & email to Cluster and Regional Managers",
+          "hi": "सारांश तैयार कर क्लस्टर/रीजनल मैनेजरों को भेजें"
+        }
+      ],
+      "bottleneck": "Daily Excel VLOOKUP/Pivot consolidation across 15+ branches is error-prone and delays morning management reviews.",
+      "aiSummaryEn": "Scheduled Celery/Temporal jobs sync LMS read-replicas to PostgreSQL, while an NL2SQL Copilot lets Hardik query in English/Hindi from the Angular cockpit and auto-emails anomaly-highlighted MIS decks at 11:30 AM.",
+      "aiSummaryHi": "ऑटोमेटेड डेटा पाइपलाइन PostgreSQL में डेटा सिंक करती है, और NL2SQL AI एजेंट बिना Excel फॉर्मूला के तुरंत ब्रांच-वाइज MIS रिपोर्ट और बाउंस अलर्ट जनरेट कर देता है।",
+      "aiPipeline": [
+        {
+          "stage": "1. ETL Sync",
+          "desc": "Apache Airflow / Temporal syncs LOS & LMS tables every 15 mins."
+        },
+        {
+          "stage": "2. NL2SQL Agent",
+          "desc": "LangGraph converts Hindi/English queries into safe read-only SQL."
+        },
+        {
+          "stage": "3. Anomaly Detect",
+          "desc": "Flags branches with >8% EMI bounce spike or DPD slippage."
+        },
+        {
+          "stage": "4. Auto Dispatch",
+          "desc": "Renders interactive Angular signals dashboard & exports PDF/Excel digest."
+        }
+      ],
+      "aiStack": ["Angular 21", "PostgreSQL 16", "LangGraph", "FastAPI", "Celery"],
+      "snippet": "SELECT branch_code, COUNT(*) FILTER (WHERE dpd > 30) AS par_30,\n  ROUND(AVG(bounce_flag)*100, 2) AS bounce_pct FROM lms_portfolio GROUP BY 1;"
+    },
+    {
+      "id": 3,
+      "time": "02:00 PM",
+      "titleEn": "Post-Disbursement Document (PDD) & Collateral",
+      "titleHi": "पोस्ट-डिस्बर्समेंट डॉक्यूमेंट (PDD) और कोलैटरल प्रबंधन",
+      "shortEn": "Track pending Vehicle RC with hypothecation, insurance, original property deeds & branch discrepancies.",
+      "shortHi": "लंबित PDD (वाहन RC हाइपोथेकेशन, बीमा, प्रॉपर्टी डीड) ट्रैक करना और ब्रांच के साथ कमियां दूर करना।",
+      "clientOutcomeEn": "Vehicle RC hypothecation & insurance checks happen automatically with instant branch follow-ups—reducing collateral risk.",
+      "clientOutcomeHi": "वाहन RC हाइपोथेकेशन और बीमा जांच अपने आप होती है और ब्रांच को तुरंत रिमाइंडर जाता है—कोलैटरल जोखिम कम होता है।",
+      "manualMinutes": 50,
+      "aiMinutes": 5,
+      "tools": ["DMS", "Physical Vault Log", "Excel"],
+      "aiBadge": "Vision AI RC Audit",
+      "sla": "50m → 5m with AI",
+      "opsSummaryEn": "Track pending PDDs (vehicle RC with hypothecation, insurance copies, original property title deeds), audit physical files against digital DMS records, and coordinate with branches to resolve discrepancies.",
+      "opsSummaryHi": "लंबित PDD (हाइपोथेकेशन के साथ वाहन RC, बीमा कॉपी, मूल प्रॉपर्टी टाइटल डीड) को ट्रैक करना, डिजिटल रिकॉर्ड के साथ फिजिकल फाइलों का ऑडिट करना और कमियों को दूर करने के लिए ब्रांचों के साथ समन्वय करना।",
+      "substeps": [
+        {
+          "en": "Filter 30/60/90-day pending PDD aging list in DMS",
+          "hi": "DMS में 30/60/90 दिन से लंबित PDD सूची निकालें"
+        },
+        {
+          "en": "Check Vehicle RC for NBFC hypothecation endorsement & valid insurance",
+          "hi": "वाहन RC पर हाइपोथेकेशन और बीमा वैधता जांचें"
+        },
+        {
+          "en": "Reconcile physical vault barcode log with scanned DMS files",
+          "hi": "फिजिकल वॉल्ट लॉग का डिजिटल DMS फाइल से मिलान करें"
+        },
+        {
+          "en": "Raise discrepancy tickets & follow up with branch ops",
+          "hi": "कमी (Discrepancy) टिकट बनाकर ब्रांच से फॉलो-अप करें"
+        }
+      ],
+      "bottleneck": "Manually zooming into blurry RC/insurance scans to verify hypothecation names and chassis numbers wastes hours.",
+      "aiSummaryEn": "Vision AI automatically inspects uploaded RC & insurance images for hypothecation text, policy expiry, and chassis match, then triggers automated WhatsApp/CRM reminders to branches for missing PDDs.",
+      "aiSummaryHi": "Vision AI अपलोड की गई RC और बीमा कॉपी में हाइपोथेकेशन नाम और एक्सपायरी अपने आप जांचता है और अधूरे PDD के लिए ब्रांच को ऑटोमेटेड रिमाइंडर भेजता है।",
+      "aiPipeline": [
+        {
+          "stage": "1. DMS Watcher",
+          "desc": "S3 event triggers whenever a branch uploads RC, Insurance, or Deed."
+        },
+        {
+          "stage": "2. Vision Audit",
+          "desc": "Multimodal LLM checks 'Hypothecated to Kogta/Wonder' & chassis no."
+        },
+        {
+          "stage": "3. Vault Sync",
+          "desc": "QR/Barcode scan links physical shelf ID to PostgreSQL DMS record."
+        },
+        {
+          "stage": "4. Auto Follow-up",
+          "desc": "Sends Hindi/English discrepancy alerts to Branch Manager on T+15."
+        }
+      ],
+      "aiStack": ["Angular 21", "Gemini Vision", "AWS S3", "BullMQ", "WhatsApp API"],
+      "snippet": "{ \"doc_type\": \"VEHICLE_RC\", \"hypothecation_verified\": true, \"chassis_match\": true, \"insurance_expiry\": \"2027-03-14\" }"
+    },
+    {
+      "id": 4,
+      "time": "03:45 PM",
+      "titleEn": "Collection Reconciliation & Repayment",
+      "titleHi": "कलेक्शन रिकंसिलिएशन और रीपेमेंट अकाउंटिंग",
+      "shortEn": "Reconcile daily EMI receipts (e-NACH, UPI, BBPS, cash) with LMS loan accounts & issue NOCs.",
+      "shortHi": "दैनिक EMI प्राप्तियों (e-NACH, UPI, BBPS, नकद) का लोन खातों से मिलान और लोन बंद होने पर NOC जारी करना।",
+      "clientOutcomeEn": "92% of daily UPI/BBPS EMI receipts match automatically and customers receive their loan closure NOC immediately.",
+      "clientOutcomeHi": "92% दैनिक UPI/BBPS EMI प्राप्तियाँ अपने आप मैच होती हैं और ग्राहकों को तुरंत NOC मिल जाता है।",
+      "manualMinutes": 75,
+      "aiMinutes": 6,
+      "tools": ["LMS", "Bank Statement", "Payment Gateway"],
+      "aiBadge": "AI Fuzzy UTR Matcher",
+      "sla": "75m → 6m with AI",
+      "opsSummaryEn": "Match daily EMI receipts (e-NACH, UPI, BBPS, cash deposits) against customer loan accounts, resolve suspense/unallocated entries, and issue NOC (No Objection Certificate) upon loan closure.",
+      "opsSummaryHi": "दैनिक EMI प्राप्तियों (e-NACH, UPI, BBPS, नकद जमा) का ग्राहक लोन खातों से मिलान करना, सस्पेंस/अनावंटित (Unallocated) एंट्रीज को सुलझाना और लोन बंद होने पर NOC जारी करना।",
+      "substeps": [
+        {
+          "en": "Import bank statements & Razorpay/BBPS/UPI settlement files",
+          "hi": "बैंक स्टेटमेंट और UPI/BBPS सेटलमेंट फाइल इम्पोर्ट करें"
+        },
+        {
+          "en": "Match UTR/RRN references against LMS EMI due schedules",
+          "hi": "LMS लोन खातों के साथ UTR/RRN नंबर का मिलान करें"
+        },
+        {
+          "en": "Investigate & clear suspense / unallocated payment entries",
+          "hi": "सस्पेंस / अनावंटित एंट्रीज को ग्राहक खातों में समायोजित करें"
+        },
+        {
+          "en": "Verify zero-balance closure & generate signed NOC",
+          "hi": "शून्य बकाया जांच कर ग्राहक को NOC जारी करें"
+        }
+      ],
+      "bottleneck": "Customers paying via third-party UPI apps without loan account remarks create hundreds of unallocated suspense entries.",
+      "aiSummaryEn": "An AI Fuzzy Matcher correlates partial UTR remarks, mobile numbers, EMI amounts, and historical payer VPAs to auto-resolve 92% of suspense entries and auto-generates digitally signed NOCs.",
+      "aiSummaryHi": "AI फ़ज़ी मैचिंग इंजन अधूरे UPI रिमार्क, मोबाइल नंबर और EMI राशि से 92% सस्पेंस एंट्रीज अपने आप मैच करता है और लोन बंद होते ही डिजिटल NOC तैयार करता है।",
+      "aiPipeline": [
+        {
+          "stage": "1. Bank Feed",
+          "desc": "Ingests MT940/CSV bank statements & BBPS webhooks into Redis queue."
+        },
+        {
+          "stage": "2. Fuzzy Matcher",
+          "desc": "Vector + rule engine matches VPA/phone/amount to active LMS accounts."
+        },
+        {
+          "stage": "3. Suspense Queue",
+          "desc": "Hardik approves edge-case matches in Angular queue with confidence score."
+        },
+        {
+          "stage": "4. Auto NOC",
+          "desc": "Generates e-signed PDF NOC when principal + interest = 0."
+        }
+      ],
+      "aiStack": ["Angular 21", "FastAPI", "PostgreSQL", "Redis", "scikit-learn"],
+      "snippet": "{ \"utr\": \"431209841221\", \"matched_loan\": \"WHF-40219\", \"confidence\": 0.96, \"status\": \"ALLOCATED\" }"
+    },
+    {
+      "id": 5,
+      "time": "05:15 PM",
+      "titleEn": "Compliance, Audit & Customer Escalation",
+      "titleHi": "कम्प्लायंस, ऑडिट और कस्टमर सर्विस एस्केलेशन",
+      "shortEn": "Ensure RBI KYC/AML compliance, prep internal/statutory audit data & resolve foreclosure/CIBIL tickets.",
+      "shortHi": "RBI KYC/AML पालन, ऑडिट डेटा तैयारी और फोरक्लोजर कोटेशन, SOA व CIBIL विवाद का समाधान करना।",
+      "clientOutcomeEn": "100% RBI-compliant foreclosure quotes, SOA statements, and audit packs delivered in minutes for happier customers.",
+      "clientOutcomeHi": "100% RBI नियमों के अनुसार फोरक्लोजर कोटेशन, SOA और ऑडिट पैक कुछ ही मिनटों में तैयार हो जाते हैं।",
+      "manualMinutes": 55,
+      "aiMinutes": 5,
+      "tools": ["CRM / Ticketing", "RBI Checklist", "LMS"],
+      "aiBadge": "RBI RAG Copilot",
+      "sla": "55m → 5m with AI",
+      "opsSummaryEn": "Ensure adherence to RBI KYC/AML guidelines, prepare data packs for internal and statutory audits, and resolve back-end service requests (foreclosure quotations, account statements, CIBIL disputes).",
+      "opsSummaryHi": "RBI के KYC/AML दिशानिर्देशों का पालन सुनिश्चित करना, आंतरिक और वैधानिक ऑडिट के लिए डेटा तैयार करना और बैक-एंड सर्विस अनुरोधों (फोरक्लोजर कोटेशन, अकाउंट स्टेटमेंट, CIBIL सुधार विवाद) का समाधान करना।",
+      "substeps": [
+        {
+          "en": "Run daily RBI KYC/AML & Re-KYC exception screening",
+          "hi": "दैनिक RBI KYC/AML और Re-KYC अनुपालन जांच करें"
+        },
+        {
+          "en": "Compile sample loan files & logs for internal/statutory auditors",
+          "hi": "आंतरिक और वैधानिक ऑडिट के लिए डेटा पैक तैयार करें"
+        },
+        {
+          "en": "Calculate foreclosure quotes & generate Statement of Account (SOA)",
+          "hi": "फोरक्लोजर कोटेशन और अकाउंट स्टेटमेंट (SOA) जारी करें"
+        },
+        {
+          "en": "Investigate CIBIL bureau correction disputes & close CRM tickets",
+          "hi": "CIBIL सुधार विवाद सुलझाकर CRM टिकट बंद करें"
+        }
+      ],
+      "bottleneck": "Searching through lengthy RBI Master Directions and manually computing foreclosure charges slows down ticket SLAs.",
+      "aiSummaryEn": "A pgvector RAG Copilot indexed on RBI circulars + internal SOPs drafts compliant ticket replies, auto-computes foreclosure quotes from LMS, and packages one-click audit evidence bundles.",
+      "aiSummaryHi": "RBI सर्कुलर और कंपनी पॉलिसी पर प्रशिक्षित AI RAG कोपायलट तुरंत सटीक जवाब, फोरक्लोजर कोटेशन और ऑडिट रिपोर्ट तैयार कर देता है।",
+      "aiPipeline": [
+        {
+          "stage": "1. Ticket Triage",
+          "desc": "CRM classifies Foreclosure, SOA, or CIBIL Dispute tickets via LLM."
+        },
+        {
+          "stage": "2. RBI RAG",
+          "desc": "pgvector retrieves exact RBI Master Direction clause for compliance."
+        },
+        {
+          "stage": "3. Quote Engine",
+          "desc": "LMS API computes exact principal + foreclosure % + GST."
+        },
+        {
+          "stage": "4. Audit Pack",
+          "desc": "Exports immutable timestamped trail for statutory auditors."
+        }
+      ],
+      "aiStack": ["Angular 21", "pgvector", "LangGraph", "FastAPI", "RBAC Audit"],
+      "snippet": "POST /api/v1/compliance/foreclosure-quote\n{ \"loan_id\": \"KOG-77210\", \"total_payable\": 412850, \"rbi_clause\": \"Fair_Practice_2024\" }"
+    }
+  ],
+  "i18n": {
+    "both": {
+      "heroBadge": "Daily Operations + AI-Enabled Fullstack System",
+      "heroTitle": "Hardik Jain's Daily NBFC Workflow & AI Automation",
+      "heroSubtitle": "Press Play to watch how Hardik's 5 core back-office responsibilities run across the day—and switch between Client View and Tech Team View anytime.",
+      "kpiManualLabel": "Manual Effort / Day",
+      "kpiManualSub": "LOS, Excel, DMS, LMS",
+      "kpiAiLabel": "With AI Fullstack",
+      "kpiAiSub": "81% Faster · Human-in-Loop",
+      "resetLabel": "Reset",
+      "playLabel": "Play Daily Flow",
+      "pauseLabel": "Pause Flow",
+      "activeLabel": "Active:",
+      "flowHeading": "Top 5 Daily Back-Office Tasks (दैनिक कार्य प्रवाह)",
+      "flowSubheading": "Click any card to interact with the checklist, or open full details.",
+      "inspectActive": "Open Full Details",
+      "archHeading": "Angular 21 + AI Fullstack Architecture (टेक आर्किटेक्चर)",
+      "archSubheading": "A production-ready 4-layer Angular 21 + AI blueprint that automates document extraction, MIS SQL generation, PDD audits, UTR reconciliation, and RBI compliance with Human-in-the-Loop approval.",
+      "layer1Title": "Angular 21 Ops Cockpit",
+      "layer1Desc": "Zoneless Angular 21 + Signals bilingual dashboard for Hardik Jain with interactive queues and 1-click DO/NOC approvals.",
+      "layer2Title": "Backend & Durable Workflows",
+      "layer2Desc": "Async microservices connecting LOS, LMS, CIBIL, NPCI e-NACH, and Bank APIs with retry guarantees.",
+      "layer3Title": "AI Agents & Document OCR",
+      "layer3Desc": "Multi-agent orchestration for KYC/RC/Title Deed OCR, NL2SQL MIS generation, and RBI policy RAG.",
+      "layer4Title": "Data, Docker & RBI Audit",
+      "layer4Desc": "Immutable audit logs, PII masking, Docker + Nginx deployment, and Indian DPDP Act compliance.",
+      "tabOps": "Daily Ops SOP (दैनिक प्रक्रिया)",
+      "tabAi": "AI Fullstack System (AI आर्किटेक्चर)",
+      "modalRespHeading": "Real-World Operational Responsibilities",
+      "modalStepsHeading": "Step-by-Step Execution Flow",
+      "modalToolsHeading": "Core NBFC Systems Used",
+      "modalRiskHeading": "Common Bottleneck / Risk",
+      "modalAiGoalHeading": "How AI Automates This Task",
+      "modalPipelineHeading": "Fullstack AI Pipeline (Step-by-Step)",
+      "modalStackHeading": "Tech Stack for This Module",
+      "prevStep": "Prev Task",
+      "nextStep": "Next Task",
+      "readMore": "Read More Details / पूरा विवरण",
+      "runAiSim": "Run Live AI Pipeline",
+      "runningAiSim": "Running Pipeline...",
+      "visitorLabel": "Visitors",
+      "todayLabel": "Today",
+      "liveLabel": "Live",
+      "clientViewBtn": "Client View",
+      "techViewBtn": "Tech Team",
+      "clientViewBadge": "Client & Business View · Easy Mode (सरल व्यू)",
+      "techViewBadge": "Tech Team View · Angular 21 + AI Engineering",
+      "clientChecklistTitle": "Interactive Step Checklist (क्लिक करके पूरा करें)",
+      "clientBenefitTitle": "Business Impact & Time Saved (लाभ)",
+      "roiTitle": "Interactive Daily Time-Saved Estimator (समय बचत कैलकुलेटर)",
+      "roiFilesLabel": "Loan Files / Day",
+      "roiSavedLabel": "Time Saved Daily",
+      "techWorkbenchTitle": "Live API / SQL & AI Pipeline Workbench",
+      "copySnippet": "Copy Payload",
+      "copiedSnippet": "Copied!"
+    },
+    "en": {
+      "heroBadge": "Daily Operations + AI-Enabled Fullstack System",
+      "heroTitle": "Hardik Jain's Daily NBFC Workflow & AI Automation",
+      "heroSubtitle": "Press Play to watch how Hardik's 5 core back-office responsibilities run across the day—and switch between Client View and Tech Team View anytime.",
+      "kpiManualLabel": "Manual Effort / Day",
+      "kpiManualSub": "LOS, Excel, DMS, LMS",
+      "kpiAiLabel": "With AI Fullstack",
+      "kpiAiSub": "81% Faster · Human-in-Loop",
+      "resetLabel": "Reset",
+      "playLabel": "Play Daily Flow",
+      "pauseLabel": "Pause Flow",
+      "activeLabel": "Active:",
+      "flowHeading": "Top 5 Daily Back-Office Tasks",
+      "flowSubheading": "Click any card to interact with the checklist, or open full details.",
+      "inspectActive": "Open Full Details",
+      "archHeading": "Angular 21 + AI Fullstack Architecture",
+      "archSubheading": "A production-ready 4-layer Angular 21 + AI blueprint that automates document extraction, MIS SQL generation, PDD audits, UTR reconciliation, and RBI compliance.",
+      "layer1Title": "Angular 21 Ops Cockpit",
+      "layer1Desc": "Zoneless Angular 21 + Signals dashboard for Hardik Jain with interactive queues and 1-click DO/NOC approvals.",
+      "layer2Title": "Backend & Durable Workflows",
+      "layer2Desc": "Async microservices connecting LOS, LMS, CIBIL, NPCI e-NACH, and Bank APIs with retry guarantees.",
+      "layer3Title": "AI Agents & Document OCR",
+      "layer3Desc": "Multi-agent orchestration for KYC/RC/Title Deed OCR, NL2SQL MIS generation, and RBI policy RAG.",
+      "layer4Title": "Data, Docker & RBI Audit",
+      "layer4Desc": "Immutable audit logs, PII masking, Docker + Nginx deployment, and Indian DPDP Act compliance.",
+      "tabOps": "Daily Ops SOP",
+      "tabAi": "AI Fullstack System",
+      "modalRespHeading": "Real-World Operational Responsibilities",
+      "modalStepsHeading": "Step-by-Step Execution Flow",
+      "modalToolsHeading": "Core NBFC Systems Used",
+      "modalRiskHeading": "Common Bottleneck / Risk",
+      "modalAiGoalHeading": "How AI Automates This Task",
+      "modalPipelineHeading": "Fullstack AI Pipeline (Step-by-Step)",
+      "modalStackHeading": "Tech Stack for This Module",
+      "prevStep": "Prev Task",
+      "nextStep": "Next Task",
+      "readMore": "Read More Details",
+      "runAiSim": "Run Live AI Pipeline",
+      "runningAiSim": "Running Pipeline...",
+      "visitorLabel": "Visitors",
+      "todayLabel": "Today",
+      "liveLabel": "Live",
+      "clientViewBtn": "Client View",
+      "techViewBtn": "Tech Team",
+      "clientViewBadge": "Client & Business View · Easy Mode",
+      "techViewBadge": "Tech Team View · Angular 21 + AI Engineering",
+      "clientChecklistTitle": "Interactive Step Checklist (Click to Complete)",
+      "clientBenefitTitle": "Business Impact & Time Saved",
+      "roiTitle": "Interactive Daily Time-Saved Estimator",
+      "roiFilesLabel": "Loan Files / Day",
+      "roiSavedLabel": "Time Saved Daily",
+      "techWorkbenchTitle": "Live API / SQL & AI Pipeline Workbench",
+      "copySnippet": "Copy Payload",
+      "copiedSnippet": "Copied!"
+    },
+    "hi": {
+      "heroBadge": "दैनिक कार्य प्रवाह + AI-सक्षम फुलस्टैक सिस्टम",
+      "heroTitle": "हार्दिक जैन का दैनिक NBFC कार्य और AI ऑटोमेशन",
+      "heroSubtitle": "Play दबाएं और देखें कि हार्दिक के 5 मुख्य कार्य पूरे दिन कैसे चलते हैं—आसान Client View या Tech Team View में कभी भी बदलें।",
+      "kpiManualLabel": "मैनुअल समय / दिन",
+      "kpiManualSub": "LOS, Excel, DMS, LMS",
+      "kpiAiLabel": "AI सिस्टम के साथ",
+      "kpiAiSub": "81% तेज़ · ह्यूमन अप्रूवल",
+      "resetLabel": "रीसेट",
+      "playLabel": "दैनिक फ्लो चलाएं",
+      "pauseLabel": "रोकें (Pause)",
+      "activeLabel": "सक्रिय:",
+      "flowHeading": "शीर्ष 5 वास्तविक दैनिक बैक-ऑफिस कार्य",
+      "flowSubheading": "चेकलिस्ट का उपयोग करने के लिए किसी भी कार्ड पर क्लिक करें।",
+      "inspectActive": "पूरा विवरण देखें",
+      "archHeading": "Angular 21 + AI फुलस्टैक आर्किटेक्चर",
+      "archSubheading": "एक आधुनिक 4-लेयर Angular 21 + AI आर्किटेक्चर जो KYC OCR, MIS रिपोर्टिंग, PDD ऑडिट, UTR मिलान और RBI कम्प्लायंस को ऑटोमेट करता है।",
+      "layer1Title": "Angular 21 ऑप्स डैशबोर्ड",
+      "layer1Desc": "हार्दिक जैन के लिए ज़ोनलेस Angular 21 + Signals डैशबोर्ड जिसमें लाइव फ्लो और 1-क्लिक DO/NOC अप्रूवल मिलता है।",
+      "layer2Title": "बैकएंड और वर्कफ़्लो इंजन",
+      "layer2Desc": "LOS, LMS, CIBIL, NPCI e-NACH और बैंक APIs को जोड़ने वाली विश्वसनीय माइक्रोसर्विसेज।",
+      "layer3Title": "AI एजेंट्स और डॉक्यूमेंट OCR",
+      "layer3Desc": "KYC/RC/डीड स्कैनिंग, NL2SQL MIS रिपोर्ट और RBI पॉलिसी RAG के लिए मल्टी-एजेंट AI।",
+      "layer4Title": "डेटा, Docker और RBI ऑडिट",
+      "layer4Desc": "अपरिवर्तनीय ऑडिट लॉग, PII मास्किंग, Docker + Nginx और DPDP एक्ट सुरक्षा।",
+      "tabOps": "दैनिक कार्य प्रक्रिया (SOP)",
+      "tabAi": "AI फुलस्टैक सिस्टम",
+      "modalRespHeading": "वास्तविक दैनिक जिम्मेदारियाँ",
+      "modalStepsHeading": "चरण-दर-चरण कार्य प्रक्रिया",
+      "modalToolsHeading": "मुख्य टूल्स और सिस्टम",
+      "modalRiskHeading": "प्रमुख चुनौती / जोखिम",
+      "modalAiGoalHeading": "AI इस कार्य को कैसे ऑटोमेट करता है",
+      "modalPipelineHeading": "फुलस्टैक AI पाइपलाइन",
+      "modalStackHeading": "इस मॉड्यूल का टेक स्टैक",
+      "prevStep": "पिछला कार्य",
+      "nextStep": "अगला कार्य",
+      "readMore": "पूरा विवरण देखें",
+      "runAiSim": "लाइव AI पाइपलाइन चलाएं",
+      "runningAiSim": "पाइपलाइन चल रही है...",
+      "visitorLabel": "विज़िटर",
+      "todayLabel": "आज",
+      "liveLabel": "लाइव",
+      "clientViewBtn": "क्लाइंट व्यू",
+      "techViewBtn": "टेक टीम",
+      "clientViewBadge": "क्लाइंट और बिज़नेस व्यू · आसान मोड",
+      "techViewBadge": "टेक टीम व्यू · Angular 21 + AI इंजीनियरिंग",
+      "clientChecklistTitle": "इंटरैक्टिव चेकलिस्ट (क्लिक कर पूरा करें)",
+      "clientBenefitTitle": "बिज़नेस लाभ और समय की बचत",
+      "roiTitle": "दैनिक समय बचत कैलकुलेटर",
+      "roiFilesLabel": "लोन फाइलें / दिन",
+      "roiSavedLabel": "प्रतिदिन बचा समय",
+      "techWorkbenchTitle": "लाइव API / SQL और AI पाइपलाइन वर्कबेंच",
+      "copySnippet": "कोड कॉपी करें",
+      "copiedSnippet": "कॉपी हो गया!"
+    }
+  }
+}

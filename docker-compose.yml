@@ -1,0 +1,9 @@
+services:
+  finflow-nbfc-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: finflow-nbfc-ai
+    ports:
+      - "7007:80"
+    restart: unless-stopped
