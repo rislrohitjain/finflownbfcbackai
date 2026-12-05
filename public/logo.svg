@@ -1,19 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="logoShieldGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+    <linearGradient id="nbfcNavy" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#002857" />
       <stop offset="100%" stop-color="#1A3E72" />
     </linearGradient>
-    <linearGradient id="logoGoldSpark" x1="36" y1="10" x2="54" y2="28" gradientUnits="userSpaceOnUse">
+    <linearGradient id="nbfcGold" x1="38" y1="8" x2="56" y2="24" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FFD180" />
       <stop offset="100%" stop-color="#FFA938" />
     </linearGradient>
+    <linearGradient id="nbfcFlow" x1="14" y1="48" x2="50" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#0B6B4D" />
+    </linearGradient>
   </defs>
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#logoShieldGrad)" />
-  <rect x="5" y="5" width="54" height="54" rx="13" stroke="#AAC7FF" stroke-opacity="0.28" stroke-width="1.5" />
-  <rect x="16" y="34" width="7" height="14" rx="2" fill="#D7E3FF" />
-  <rect x="27" y="26" width="7" height="22" rx="2" fill="#FFFFFF" />
-  <rect x="38" y="18" width="7" height="30" rx="2" fill="#0B6B4D" stroke="#D6F5E8" stroke-width="1.2" />
-  <path d="M16 28L28 20L36 22L47 13" stroke="url(#logoGoldSpark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M49 9L50.8 13.2L55 15L50.8 16.8L49 21L47.2 16.8L43 15L47.2 13.2L49 9Z" fill="url(#logoGoldSpark)" />
+  <!-- Fintech Rounded Crest -->
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#nbfcNavy)" />
+  <rect x="5" y="5" width="54" height="54" rx="15" stroke="#AAC7FF" stroke-opacity="0.3" stroke-width="1.5" />
+  <!-- Workflow Orbit Arc -->
+  <path
+    d="M49 34C49 43.3888 41.3888 51 32 51C22.6112 51 15 43.3888 15 34C15 24.6112 22.6112 17 32 17C35.2 17 38.2 17.9 40.7 19.4"
+    stroke="url(#nbfcFlow)"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+  <!-- Crisp Rupee Emblem -->
+  <path
+    d="M25 24.5H38.5M25 30H37.5M32.5 24.5C35.6 24.5 37.3 26.5 36.8 29.4C36.3 32.1 34 33.8 30.2 33.8H26.2L35.8 43.5"
+    stroke="#FFFFFF"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- AI Spark Node -->
+  <path
+    d="M48 10L49.9 14.1L54 16L49.9 17.9L48 22L46.1 17.9L42 16L46.1 14.1L48 10Z"
+    fill="url(#nbfcGold)"
+  />
+  <circle cx="49" cy="34" r="2.6" fill="#34D399" />
 </svg>
